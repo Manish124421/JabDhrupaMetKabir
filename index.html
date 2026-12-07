@@ -177,10 +177,14 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
   display:block;
   width:100%;
   height:100%;
-  /* object-fit:cover; */
-  object-fit:contain;
+  object-fit:cover;
   object-position:center;
   pointer-events:none;
+}
+@media (max-width: 600px) {
+  #openingVideo {
+    object-fit: contain;
+  }
 }
 
 #openingVideoLayer video::-webkit-media-controls{
