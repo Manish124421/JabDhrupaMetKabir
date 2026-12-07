@@ -186,7 +186,6 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
     object-fit: contain;
   }
 }
-
 #openingVideoLayer video::-webkit-media-controls{
   display:none!important;
 }
@@ -398,7 +397,7 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
         <div class="medal sq ganesh-medal"><img src="images/ganesh-main.png" alt="Shri Ganesh ji"></div>
         <p class="eyebrow sq">Together with their families</p>
         <h1 class="name" id="nGroom" data-type="Kabir" aria-label="Kabir"></h1>
-        <p class="par sq">Son of<br><b>Mrs. Manjulaben &amp; Mr. Bhagvandasbhai Maru</b></p>
+        <p class="par sq">Son of<br><b>Mrs. Manjulaben &amp; Mr. Bhagvandas Maru</b></p>
         <p class="amp sq">&amp;</p>
         <h1 class="name" id="nBride" data-type="Dhrupa" aria-label="Dhrupa"></h1>
         <p class="par sq">Daughter of<br><b>Mrs. Bhavanaben &amp; Mr. Sanjaybhai Mayatra</b></p>
@@ -536,9 +535,9 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
       <span class="open">Open in Maps ↗</span>
     </a>
     <div class="venue rv">
-      <p class="n">Shri Sorathiya Darji Gnati Ni Vadi</p>
-      <p class="a">(Hinglajvadi)<br>Gitanagar, Jetpur Road,<br>Gondal, Gujarat</p>
-    </div>
+  <p class="n">Shri Lohana Vidhyarthi Bhavan</p>
+  <p class="a">22/9, Bhojrajpara,<br>Gondal, Gujarat 360311</p>
+</div>
     <div class="btns rv">
       <a class="btn solid" id="dirBtn" href="#" target="_blank" rel="noopener">Get directions</a>
       <button class="btn" id="qrBtn" type="button" aria-haspopup="dialog" aria-controls="qrModal">Scan venue QR</button>
@@ -557,7 +556,7 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
     <p class="c-txt rv">Your presence is the greatest gift,<br>and it will make our day even more special.</p>
     <p class="c-sign rv">With love &amp; warm regards,<br>We await your blessings.</p>
     <p class="c-names rv">Kabir <span>&amp;</span> Dhrupa</p>
-    <!-- <p class="c-fam rv"><b>The Maru family</b>Mrs. Manjulaben &amp; Mr. Bhagvandasbhai Maru</p>
+    <!-- <p class="c-fam rv"><b>The Maru family</b>Mrs. Manjulaben &amp; Mr. Bhagvandas Maru</p>
     <p class="c-fam rv"><b>The Mayatra family</b>Mrs. Bhavanaben &amp; Mr. Sanjaybhai Mayatra</p> -->
   </section>
 </main>
@@ -574,7 +573,7 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
   <div class="qr-panel">
     <h3 id="qrTitle">Scan for directions</h3>
     <p>Point your phone camera at the QR code to open the venue location in Google Maps.</p>
-    <img id="venueQR" src="images/venue-QR.jpeg" alt="QR code for the wedding venue location">
+    <img id="venueQR" src="images/venue-QR.png" alt="QR code for the wedding venue location">
     <button class="btn solid" id="qrClose" type="button">Close</button>
   </div>
 </div>
@@ -632,13 +631,17 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
 /* =====================================================================
    EDIT YOUR DETAILS HERE
    ===================================================================== */
-const VENUE_SHORT='Shri Sorathiya Darji Gnati Ni Vadi, Gondal';
-const CONFIG={
-  weddingISO:'2026-12-14T00:00:00+05:30',            // countdown target (start of the wedding day, IST)
-  mapsUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Shri Sorathiya Darji Gnati Ni Vadi, Gitanagar, Jetpur Road, Gondal, Gujarat'), // PLACEHOLDER – paste your Google Maps link
-  songUrl:'https://youtu.be/8mYeTuzBQr4',
-  musicSrc:'music/wedding-song.mp3',                                        // optional: path to an MP3. Empty = soft built-in melody
-  address:'Shri Sorathiya Darji Gnati Ni Vadi (Hinglajvadi), Gitanagar, Jetpur Road, Gondal, Gujarat',
+   const VENUE_SHORT = 'Shri Lohana Vidhyarthi Bhavan, Gondal';
+const CONFIG = {
+  weddingISO: '2026-12-14T00:00:00+05:30',
+
+  mapsUrl: 'https://maps.app.goo.gl/1S3acC9xBF6PTsnCA',
+
+  songUrl: 'https://youtu.be/8mYeTuzBQr4',
+
+  musicSrc: 'music/wedding-song.mp3',
+
+  address: 'Shri Lohana Vidhyarthi Bhavan, 22/9, Bhojrajpara, Gondal, Gujarat 360311',
   photos:[                                            // put these files next to index.html (or paste full URLs)
     {src:'images/couple/Couple-Photo1.png',caption:'Forever, side by side ❤️',pos:'50% 50%'},
     {src:'images/couple/Couple-Photo2.jpeg',caption:'A love that feels like home',pos:'50% 50%'},
@@ -649,7 +652,7 @@ const CONFIG={
   events:[
     {key:'ganesh',name:'Ganesh Sthapana / Mandap Muhurt',art:'scHaldi',day:'Sunday, 13 December 2026',time:'9:00 AM',place:'Ahmedabad',color:'#c6a36b'},
     {key:'haldi',name:'Haldi',art:'scMehendi',day:'Sunday, 13 December 2026',time:'11:00 AM',place:'Ahmedabad',color:'#e9a820'},
-    {key:'jans',name:"The Baraat Departs (Jan prashtan)",art:'scSangeet',day:'Monday, 14 December 2026',time:'8:00 AM',place:'Ahmedabad',color:'#d8a7a0'},
+    {key:'jans',name:"The Baraat Departs (Jan prashthan)",art:'scSangeet',day:'Monday, 14 December 2026',time:'8:00 AM',place:'Ahmedabad',color:'#d8a7a0'},
     {key:'hastmelap',name:'Auspicious Union (Hastmelap)',art:'scPheras',day:'Monday, 14 December 2026',time:'7:00 PM',place:VENUE_SHORT,color:'#c6a36b'}
   ],
   reception:{day:'Monday, 14 December 2026',info:'7:00 PM onwards<br>'+VENUE_SHORT}   // SAMPLE – please confirm
