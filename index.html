@@ -159,6 +159,8 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
   pointer-events:none;
   overflow:hidden;
   transition:opacity 1s ease,visibility 1s ease;
+  padding: 5px;
+ box-sizing: border-box;
 }
 
 #openingVideoLayer.visible{
@@ -264,7 +266,10 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
 .car-track{position:absolute;inset:0}
 .car-track>*{position:absolute;left:50%;top:0;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw)/-2);will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:grab}
 #fest .car{--cw:min(70vw,300px);--ch:calc(var(--cw)*1.62)}
-#story .car{--cw:min(68vw,296px);--ch:calc(var(--cw)*1.5)}
+#story .car {
+    --cw:min(78vw,340px);
+    --ch:calc(var(--cw)*1.5);
+}
 .dots{display:flex;justify-content:center;gap:4px;margin-top:14px}
 .dots button{width:22px;height:22px;display:grid;place-items:center}
 .dots button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--gold);transition:transform .3s,background .3s}
@@ -291,7 +296,14 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
 @keyframes flick{from{transform:scale(1,.92)}to{transform:scale(.94,1.080)}}
 .pcard{background:linear-gradient(160deg,#f0dfbd,#c6a36b 45%,#92744e)}
 .pin-in{position:absolute;inset:3px;background:#f5e9e2;overflow:hidden}
-.pin-in .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pin-in .ph {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+}
 .pin-in .soft{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .cap{min-height:52px;margin-top:14px;font:italic 500 21px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--em);transition:opacity .3s ease}
 .cap.sw{opacity:0}
@@ -338,10 +350,16 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
 .c-g{width:92px;height:92px;margin:6px auto 0}
 .c-txt{font:400 15px/1.75 Lato,sans-serif;color:var(--ink);max-width:300px;margin:14px auto 0}
 .c-sign{font:italic 400 19px/1.5 "Cormorant Garamond",Georgia,serif;color:#67575b;margin-top:18px}
-.c-names{font:500 clamp(40px,12vw,54px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--em);margin-top:8px}
+.c-names{font:500 clamp(40px,10vw,54px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--em);margin-top:8px}
 .c-names span{color:var(--gold);font-style:italic;font-weight:400}
 .c-fam{font:400 13px/1.7 Lato,sans-serif;color:#67575b;margin-top:16px}
 .c-fam b{display:block;font:700 11px/1.6 Lato,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+
+/* Hide reception section */
+#reception {
+    display: none !important;
+}
+
 </style>
 </head>
 <body class="locked">
@@ -534,8 +552,8 @@ body.opened #dock{opacity:1;transform:none;pointer-events:auto}
     <p class="c-txt rv">Your presence is the greatest gift,<br>and it will make our day even more special.</p>
     <p class="c-sign rv">With love &amp; warm regards,<br>We await your blessings.</p>
     <p class="c-names rv">Kabir <span>&amp;</span> Dhrupa</p>
-    <p class="c-fam rv"><b>The Maru family</b>Mrs. Manjulaben &amp; Mr. Bhagvandasbhai Maru</p>
-    <p class="c-fam rv"><b>The Mayatra family</b>Mrs. Bhavanaben &amp; Mr. Sanjaybhai Mayatra</p>
+    <!-- <p class="c-fam rv"><b>The Maru family</b>Mrs. Manjulaben &amp; Mr. Bhagvandasbhai Maru</p>
+    <p class="c-fam rv"><b>The Mayatra family</b>Mrs. Bhavanaben &amp; Mr. Sanjaybhai Mayatra</p> -->
   </section>
 </main>
 
@@ -613,21 +631,21 @@ const VENUE_SHORT='Shri Sorathiya Darji Gnati Ni Vadi, Gondal';
 const CONFIG={
   weddingISO:'2026-12-14T00:00:00+05:30',            // countdown target (start of the wedding day, IST)
   mapsUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Shri Sorathiya Darji Gnati Ni Vadi, Gitanagar, Jetpur Road, Gondal, Gujarat'), // PLACEHOLDER – paste your Google Maps link
-  songUrl:'https://www.youtube.com/',                // PLACEHOLDER – paste your YouTube link
-  musicSrc:'',                                        // optional: path to an MP3. Empty = soft built-in melody
+  songUrl:'https://youtu.be/8mYeTuzBQr4',
+  musicSrc:'music/wedding-song.mp3',                                        // optional: path to an MP3. Empty = soft built-in melody
   address:'Shri Sorathiya Darji Gnati Ni Vadi (Hinglajvadi), Gitanagar, Jetpur Road, Gondal, Gujarat',
   photos:[                                            // put these files next to index.html (or paste full URLs)
-    {src:'images/couple/photo1.jpeg',caption:'Forever, side by side ❤️',pos:'50% 84%'},
-    {src:'images/couple/photo2.jpeg',caption:'A love that feels like home',pos:'50% 50%'},
-    {src:'images/couple/photo3.jpeg',caption:'Together is our favourite place',pos:'50% 28%'},
-    {src:'images/couple/photo4.jpeg',caption:'Every moment, better together',pos:'50% 30%'},
-    {src:'images/couple/photo5.jpeg',caption:'And so our story continues…',pos:'56% 40%'}
+    {src:'images/couple/Couple-Photo1.png',caption:'Forever, side by side ❤️',pos:'50% 50%'},
+    {src:'images/couple/Couple-Photo2.jpeg',caption:'A love that feels like home',pos:'50% 50%'},
+    {src:'images/couple/Couple-Photo3.png',caption:'Together is our favourite place',pos:'50% 50%'},
+    {src:'images/couple/Couple-Photo4.jpeg',caption:'Every moment, better together',pos:'50% 50%'},
+    {src:'images/couple/Couple-Photo5.png',caption:'And so our story continues…',pos:'56% 50%'}
   ],
   events:[
-    {key:'ganesh',name:'Ganesh Sthapana / Mandap Muhurt',art:'scHaldi',day:'Sunday, 13 December 2026',time:'9:00 AM',place:VENUE_SHORT,color:'#c6a36b'},
-    {key:'haldi',name:'Haldi',art:'scMehendi',day:'Sunday, 13 December 2026',time:'11:00 AM',place:VENUE_SHORT,color:'#e9a820'},
-    {key:'jans',name:"Jan's Departure",art:'scSangeet',day:'Monday, 14 December 2026',time:'8:00 AM',place:VENUE_SHORT,color:'#d8a7a0'},
-    {key:'hastmelap',name:'Handshake (Hastmelap)',art:'scPheras',day:'Monday, 14 December 2026',time:'7:00 PM',place:VENUE_SHORT,color:'#c6a36b'}
+    {key:'ganesh',name:'Ganesh Sthapana / Mandap Muhurt',art:'scHaldi',day:'Sunday, 13 December 2026',time:'9:00 AM',place:'Ahmedabad',color:'#c6a36b'},
+    {key:'haldi',name:'Haldi',art:'scMehendi',day:'Sunday, 13 December 2026',time:'11:00 AM',place:'Ahmedabad',color:'#e9a820'},
+    {key:'jans',name:"The Baraat Departs (Jan prashtan)",art:'scSangeet',day:'Monday, 14 December 2026',time:'8:00 AM',place:'Ahmedabad',color:'#d8a7a0'},
+    {key:'hastmelap',name:'Auspicious Union (Hastmelap)',art:'scPheras',day:'Monday, 14 December 2026',time:'7:00 PM',place:VENUE_SHORT,color:'#c6a36b'}
   ],
   reception:{day:'Monday, 14 December 2026',info:'7:00 PM onwards<br>'+VENUE_SHORT}   // SAMPLE – please confirm
 };
@@ -825,7 +843,15 @@ const Music=(()=>{let ctx,master,bus,timer,started=false,muted=false,audio,fadeT
   function fadeAudio(to){clearInterval(fadeT);fadeT=setInterval(()=>{const v=audio.volume+(to>audio.volume?.03:-.03);if(Math.abs(v-to)<.04){audio.volume=to;clearInterval(fadeT);if(!to)audio.pause()}else audio.volume=clamp(v,0,1)},90)}
   return{
     preload(){if(!CONFIG.musicSrc)return Promise.resolve();return new Promise(res=>{audio=new Audio();audio.loop=true;audio.preload='auto';audio.volume=0;audio.addEventListener('canplaythrough',res,{once:true});audio.addEventListener('error',res,{once:true});setTimeout(res,7000);audio.src=CONFIG.musicSrc;audio.load()})},
-    start(){if(started)return;started=true;try{if(audio){audio.play().then(()=>fadeAudio(.8)).catch(()=>{})}else synth()}catch(e){}},
+    start(){
+  if(started)return;
+  started=true;
+  try{
+    if(audio){
+      audio.play().then(()=>fadeAudio(.8)).catch(()=>{});
+    }
+  }catch(e){}
+},  
     toggle(){muted=!muted;try{if(audio){if(muted)fadeAudio(0);else{audio.play().catch(()=>{});fadeAudio(.8)}}else if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);if(muted){master.gain.linearRampToValueAtTime(0,t+.5);setTimeout(()=>{if(muted)ctx.suspend()},650)}else{ctx.resume();master.gain.linearRampToValueAtTime(.6,t+1.2)}}}catch(e){}return muted},
     hidden(h){try{if(muted||!started)return;if(audio){h?audio.pause():audio.play().catch(()=>{})}else if(ctx){h?ctx.suspend():ctx.resume()}}catch(e){}}
   }})();
@@ -955,19 +981,24 @@ function finishOpeningVideo(){
   openingVideoLayer.classList.remove('visible');openingVideoLayer.classList.add('leaving');
   setTimeout(()=>{
     openingVideo.pause();openingVideoLayer.remove();
-    intro.classList.add('gone');Music.start();petalFall(26);heroSeq();
+    intro.classList.add('gone');petalFall(26);heroSeq();
     setTimeout(()=>{intro.remove();document.body.classList.remove('locked');startObservers()},1050);
   },950);
 }
 function openBox(){
   if(!ready||opened)return;opened=true;
+  Music.start();
   iBack.style.transform=iFront.style.transform='';
   intro.classList.add('open');
   openingVideo.addEventListener('ended',finishOpeningVideo,{once:true});
   openingVideo.addEventListener('error',finishOpeningVideo,{once:true});
   setTimeout(()=>{
-    if(videoFinished)return;
-    openingVideo.play().then(()=>openingVideoLayer.classList.add('visible')).catch(()=>{
+  if(videoFinished)return;
+
+  openingVideo.muted=true;
+  openingVideo.volume=0;
+
+  openingVideo.play().then(()=>openingVideoLayer.classList.add('visible')).catch(()=>{
       openingVideo.muted=true;
       openingVideo.play().then(()=>openingVideoLayer.classList.add('visible')).catch(finishOpeningVideo);
     });
